@@ -1,0 +1,16 @@
+Read PRD.md, SKILL.md, and AGENTS.md completely before writing any code.
+
+Build the complete `simple-multi-redirects` WordPress plugin (version 0.1.0) inside `simple-multi-redirects/` following the exact file structure, database schema, and normalization rules in PRD.md and SKILL.md.
+
+Build order:
+1. `simple-multi-redirects.php` (plugin header, constants, activation hook).
+2. `includes/class-installer.php` (`dbDelta` table creation for `{$wpdb->prefix}smr_redirects`).
+3. `includes/class-repository.php` (`normalize_url()`, CRUD methods, single-query indexed lookup, transient cache invalidation, hit counter increment, self-loop blocking, chain warning, host-mismatch warning, and `check_https_support()` using `wp_remote_head()` with a 3-second timeout).
+4. `includes/class-router.php` (early `init` priority 1 interceptor that skips admin/system paths, redirects even when the 1st URL does not exist as a WP page, prepends `https://` or `http://`, forwards query strings when `preserve_query = 1`, sends `X-Redirect-By` header, and calls `exit`).
+5. `includes/class-admin.php` (clean WP Admin UI under Tools → Multi Redirects with add/edit form accepting URLs without http:// or https://, status code selector 301/302/307/308, protocol selector https/http, automatic save-time HTTPS check that warns if SSL fails and suggests switching to `http`, preserve query toggle, active toggle, hit count + reset button, delete action, and inline validation notices).
+6. `uninstall.php` and `readme.txt`.
+
+Requirements:
+- Pure PHP + standard WordPress admin UI styling (no external JS/CSS dependencies).
+- Run `php -l` on every PHP file if PHP is available and fix any syntax errors.
+- Finish with a concise summary of files created, step-by-step manual test instructions (including testing a non-existent source URL, an external target URL without http/https, and an HTTP-only target warning), and the command to create `simple-multi-redirects-0.1.0.zip`.
